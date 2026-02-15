@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="9.0.9" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\CleanArchitectureRestaurant.Application\CleanArchitectureRestaurant.Application.csproj" />
+    <ProjectReference Include="..\CleanArchitectureRestaurant.Infrastructure\CleanArchitectureRestaurant.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <!-- 
+      Fix the error: 
+      Your startup project 'CleanArchitectureKW1Cinema' doesn't reference Microsoft.EntityFrameworkCore.Design. 
+      This package is required for the Entity Framework Core Tools to work. 
+      Ensure your startup project is correct, install the package, and try again. 
+  -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="9.0.0">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+</Project>

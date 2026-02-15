@@ -1,0 +1,54 @@
+@CleanArchitectureRestaurant_HostAddress = http://localhost:5213
+@RootURL = https://localhost:7240
+
+GET {{CleanArchitectureRestaurant_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
+POST {{RootURL}}/api/Restaurants
+Content-Type: application/json
+{
+  "Name": "Burger King",
+  "Description": "Burger King Food",
+  "Category": "Fast Food",
+  "HasDelivery": true,
+  "ContactEmail": "contact@burgerking.com",
+  "ContactNumber": "134-3567825",
+  "Address": {
+    "City": "London",
+    "Street": "street_street",
+    "PostalCode": "H75G 9JG"
+  }
+}
+
+###
+GET {{RootURL}}/api/Restaurants
+Accept: application/json
+
+###
+GET {{RootURL}}/api/Restaurants/5
+Accept: applicatipon/json
+
+###
+PUT {{RootURL}}/api/Restaurants/4
+Content-Type: application/json
+{
+  "Id": "4",
+  "Name": "Burger Low King",
+  "Description": "Burger King Low Food",
+  "Category": "Low Food",
+  "HasDelivery": false,
+  "ContactEmail": "contact@burgerlowking.com",
+  "ContactNumber": "951-8751062",
+  "Address": {
+    "City": "Palace",
+    "Street": "str.",
+    "PostalCode": "K96H R57"
+  }
+}
+
+###
+DELETE {{RootURL}}/api/Restaurants/14
+
+###
+GET {{RootURL}}/api/Restaurants/test
